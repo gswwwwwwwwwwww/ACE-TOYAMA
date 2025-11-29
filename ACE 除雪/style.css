@@ -1,0 +1,510 @@
+/* =========================================================
+  style.css - ACE 青×白テーマ + About price（写真サイト風）+ DMMフッター
+  完全統合フルバージョン
+========================================================= */
+
+/* ===== Base ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+  color: #333;
+  background: #fff;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5em;
+  color: #1a73e8;
+  letter-spacing: 1px;
+}
+
+/* ===== Header ===== */
+
+.header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e0e0e0; z-index: 100;
+} 
+
+.header .container { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; 
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a73e8;
+  letter-spacing: 1px;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  margin-left: 25px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: #1a73e8;
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  background-image: url("images/23069967_m.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* パララックス効果 */
+  background-attachment: fixed;
+
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* スマホでは固定を解除 */
+@media (max-width: 900px) {
+  .hero {
+    background-attachment: scroll;
+  }
+}
+
+/* ==== ボタン（角丸ゼロ） ==== */
+.btn-primary {
+  display: inline-block;
+  padding: 14px 34px;
+  background: #e81a1a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 1000px;           /* ← 角丸ゼロ */
+  text-decoration: none;
+  transition: 0.3s ease;
+  letter-spacing: 1px;
+
+}
+
+.btn-primary:hover {
+  background: #c60d1c;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(232, 26, 36, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(232, 26, 26, 0);
+}
+
+/* ==== スクロールでふわっと出るアニメーション ==== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* ===== Services ===== */
+.services {
+  padding: 80px 0;
+}
+
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 26px;
+  width: 300px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.35s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.service-card h3 {
+  color: #1a73e8;
+  margin-bottom: 0.8em;
+  font-weight: 700;
+}
+
+.service-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* ======== PRICE SECTION (写真サイト完全再現) ======== */
+.price-section {
+  width: 100%;
+  padding: 100px 0;
+  background: #fff;
+}
+
+.price-inner {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.price-img img {
+  width: 700px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* テキストエリア */
+.price-content {
+  flex: 1;
+  position: relative;
+  animation: fadeUp 1.1s ease-out forwards;
+  opacity: 0;
+}
+
+/* ドット背景 */
+.price-content::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: -45px;
+  width: 180px;
+  height: 180px;
+  background-image: radial-gradient(#22a7f0 2px, transparent 2px);
+  background-size: 16px 16px;
+  opacity: 0.45;
+  z-index: -1;
+}
+
+/* 英語タイトル */
+.price-en {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+/* 日本語タイトル */
+.price-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #25a9e0;
+  margin-bottom: 25px;
+}
+
+/* 見積り無料 */
+.price-free {
+  font-size: 22px;
+  font-weight: 800;
+  color: #e63946;
+  margin-bottom: 12px;
+}
+
+/* 説明文 */
+.price-text {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+/* 金額 */
+.price-number {
+  font-size: 20px;
+  font-weight: 650;
+  margin-bottom: 20px;
+}
+
+.price-bold {
+  color: #1e73be;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+/* 割引 */
+.price-discount {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.price-discount span {
+  color: #007acc;
+  font-weight: 700;
+}
+
+/* リンク */
+.price-link {
+  font-size: 17px;
+  color: #1e90ff;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.price-link:hover {
+  opacity: 0.7;
+}
+
+/* ===== About ===== */
+/* ====== 会社概要 ====== */
+.company {
+  padding: 60px 0;
+}
+
+.company-table {
+  max-width: 1000px;
+  margin: 0 auto;
+  border-top: 1px solid #ddd;
+}
+
+.company-table .row {
+  display: flex;
+  padding: 20px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.company-table .label {
+  width: 30%;
+  font-weight: bold;
+  color: #333;
+  font-size: 16px;
+}
+
+.company-table .value {
+  width: 70%;
+  color: #444;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .company-table .row {
+    flex-direction: column;
+  }
+  .company-table .label {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .company-table .value {
+    width: 100%;
+  }
+}
+
+/* CONTACT セクションを中央寄せ */
+.contact {
+  text-align: center;
+  padding: 60px 0;
+}
+
+/* 電話番号：大きめ・太字・青系強調 */
+.contact .phone {
+  font-size: 2rem;          /* ← 大きくした */
+  font-weight: 700;
+  margin: 20px 0;
+}
+
+.contact .phone a {
+  color: #e81a1a;
+  text-decoration: none;
+}
+
+.contact .phone a:hover {
+  opacity: 0.8;
+}
+
+/* メールアドレス */
+.contact .mail a {
+  text-decoration: none;
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.contact .mail a:hover {
+  opacity: 0.8;
+}
+
+
+
+/* ===== Footer (DMM風) ===== */
+.footer {
+  background: #1b1b1b;
+  color: #fff;
+  padding: 60px 0;
+  margin-top: 40px;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  max-width: 300px;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.footer-left a {
+  display: block;
+  color: #ccc;
+  margin: 6px 0;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-left a:hover {
+  color: #fff;
+}
+
+.footer-right {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.footer-section a {
+  display: block;
+  color: #ccc;
+  margin: 6px 0;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  color: #fff;
+}
+
+.footer .copyright {
+  width: 100%;
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 25px;
+  color: #aaa;
+  font-size: 0.85rem;
+  border-top: 1px solid #333;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .price-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .price-img img {
+    width: 100%;
+  }
+
+  .price-content::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 50vh;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .service-card, 
+  .price-card {
+    width: 90%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .footer-right {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
